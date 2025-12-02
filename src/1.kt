@@ -2,7 +2,7 @@ import java.io.File
 import kotlin.math.absoluteValue
 
 fun main() {
-    val rotations = File("input.txt").readLines().map { line ->
+    val rotations = File("input1.txt").readLines().map { line ->
         val dir = line[0]
         val num = line.drop(1).toInt()
         if (dir == 'L') -num else num
