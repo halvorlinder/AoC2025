@@ -11,26 +11,18 @@ fun main() {
     println(B(ranges))
 }
 
-fun A(ranges: List<List<Long>>): Long {
-    val max = ranges.maxOf { it.max() }
-    val maxIt = ceil( sqrt(max.toDouble())).toInt()
-    return (1L..maxIt).map{ n ->
-        val stringRep = n.toString()
-        (stringRep + stringRep).toLong()
-    }.filter { n ->
-        ranges.any { range -> n >= range[0] && n <= range[1] }
-    }.sum()
-}
-fun B(ranges: List<List<Long>>): Long {
+val A = {ranges: List<List<Long>> ->  common(ranges, 2)}
+val B = {ranges: List<List<Long>> ->  common(ranges, Int.MAX_VALUE)}
+
+fun common(ranges: List<List<Long>>, maxRepetitions: Int): Long {
     val max = ranges.maxOf { it.max() }
     val maxIt = ceil( sqrt(max.toDouble())).toInt()
     val maxItLength = max.toString().length
     return (1L..maxIt).map{ n ->
         val stringRep = n.toString()
         val nReps = maxItLength / stringRep.length
-        (2..nReps).map{stringRep.repeat(it).toLong()}
+        (2..min( nReps, maxRepetitions)).map{stringRep.repeat(it).toLong()}
     }.flatMap { ns ->
         ns.filter { n -> ranges.any{ range -> n >= range[0] && n <= range[1] }}
     }.toSet().sum()
-}
 }
