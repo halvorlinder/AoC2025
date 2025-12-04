@@ -11,8 +11,8 @@ fun main() {
     println(B(ranges))
 }
 
-val A = {ranges: List<List<Long>> ->  common(ranges, 2)}
-val B = {ranges: List<List<Long>> ->  common(ranges, Int.MAX_VALUE)}
+private val A = {ranges: List<List<Long>> ->  common(ranges, 2)}
+private val B = {ranges: List<List<Long>> ->  common(ranges, Int.MAX_VALUE)}
 
 fun common(ranges: List<List<Long>>, maxRepetitions: Int): Long {
     val max = ranges.maxOf { it.max() }
